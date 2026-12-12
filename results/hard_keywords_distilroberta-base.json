@@ -1,0 +1,39 @@
+{
+  "task": "hard",
+  "mask": "keywords",
+  "model": "distilroberta-base",
+  "max_len": 256,
+  "epochs": 2,
+  "lr": 2e-05,
+  "batch_size": 32,
+  "train_rows": 58075,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.40490405520131767,
+      "val_pr_auc": 0.8957916483869299
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.30544583088931304,
+      "val_pr_auc": 0.9021811823589623
+    }
+  ],
+  "test": {
+    "accuracy": 0.8534862543378209,
+    "precision": 0.764857427249839,
+    "recall": 0.8708666666666667,
+    "f1": 0.8144268836310359,
+    "pr_auc": 0.8782741977001114,
+    "roc_auc": 0.9321114535783491,
+    "threshold": 0.45906856656074524
+  },
+  "vs_tfidf": {
+    "f1_gain_vs_tfidf": 0.04888412789367613,
+    "ci95": [
+      0.04421651211494986,
+      0.053408885868231344
+    ],
+    "share_of_resamples_not_better": 0.0
+  }
+}
