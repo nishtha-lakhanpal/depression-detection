@@ -167,6 +167,45 @@ git add .; git commit -m "Keyword-masked and hard-control baselines; transformer
 
 ---
 
-## Next (step 3)
+## Day 6: explanations and calibration (about 10 min on CPU)
 
-Early detection: how many of a user's posts the model needs before it flags them.
+Copy in: `src\calibrate.py`, `src\explain.py`, `src\safety.py`, `src\baseline.py`, `app.py`,
+`ETHICS.md`, `requirements.txt`, `.gitignore`, `tests\test_safety_explain.py`,
+`notebooks\finetune_transformer.ipynb`.
+
+```powershell
+cd C:\Projects\depression-detection
+$py = ".venv\Scripts\python.exe"
+& $py -m pip install -r requirements.txt
+& $py -m pytest -q
+& $py -m src.calibrate --task hard --mask keywords
+& $py -m src.explain --task hard --mask keywords
+```
+- `pytest` should say `19 passed`.
+- `calibrate` prints Brier score, ECE and log loss before and after calibration, and saves
+  `results\hard_keywords_reliability.png`. Lower is better. ECE is the average gap between
+  "the model says 70%" and "70% of those posts really are from r/depression".
+- `explain` prints the false-positive rate per source subreddit (which communities get confused with
+  depression), and saves `results\hard_keywords_explanations.html`. Open it in your browser: each
+  word is coloured by how much it pushed the score up (red) or down (blue).
+
+**Send me both printed tables.**
+
+---
+
+## Day 7: the demo (10 min)
+
+```powershell
+& $py app.py
+```
+Open http://127.0.0.1:7860 in your browser and try a few posts. Try one with crisis language
+(for example "I want to end it all"): the helpline message must appear above the score.
+Press Ctrl+C in PowerShell to stop it. Read `ETHICS.md`, as interviewers often ask about this.
+
+Commit:
+```powershell
+git add .; git commit -m "Calibration, word-level explanations, safety check and Gradio demo"; git push
+```
+
+Optional: when you run MentalRoBERTa on Colab, the notebook now also saves val scores. Put its
+results in `results\` and rerun `src.calibrate`: it will calibrate the transformer too.

@@ -7,3 +7,5 @@ textblob
 matplotlib
 pytest
 tabulate
+gradio
+joblib

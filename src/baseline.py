@@ -28,6 +28,16 @@ def load_split(task, mask, split):
     return pd.read_parquet(config.PROC_DIR / f"{task}_{mask}_{split}.parquet")
 
 
+def fit_tfidf_lr(texts, y, max_features=50000):
+    """The TF-IDF + logistic regression model. Shared with src/explain.py and the demo app."""
+    vec = TfidfVectorizer(ngram_range=(1, 2), min_df=3, max_df=0.9, max_features=max_features,
+                          sublinear_tf=True, strip_accents="unicode")
+    X = vec.fit_transform(texts)
+    lr = LogisticRegression(C=4.0, max_iter=2000, class_weight="balanced")
+    lr.fit(X, y)
+    return vec, lr
+
+
 def polarity(texts) -> np.ndarray:
     return np.array([TextBlob(t).sentiment.polarity for t in texts])
 
@@ -61,11 +71,8 @@ def run(task, mask, seed=config.SEED, max_features=50000, fast=False):
     print(f"sentiment_only done ({time.time() - t0:.0f}s)")
 
     # 2. TF-IDF + logistic regression
-    vec = TfidfVectorizer(ngram_range=(1, 2), min_df=3, max_df=0.9, max_features=max_features,
-                          sublinear_tf=True, strip_accents="unicode")
-    Xtr, Xva, Xte = vec.fit_transform(tr["text"]), vec.transform(va["text"]), vec.transform(te["text"])
-    lr = LogisticRegression(C=4.0, max_iter=2000, class_weight="balanced")
-    lr.fit(Xtr, ytr)
+    vec, lr = fit_tfidf_lr(tr["text"], ytr, max_features)
+    Xtr, Xva, Xte = vec.transform(tr["text"]), vec.transform(va["text"]), vec.transform(te["text"])
     thr = best_threshold(yva, lr.predict_proba(Xva)[:, 1])
     out["tfidf_logreg"] = report(yte, lr.predict_proba(Xte)[:, 1], thr)
     out["top_terms"] = top_terms(vec, lr)
