@@ -1,0 +1,108 @@
+{
+  "task": "control",
+  "mask": "refs",
+  "sizes": {
+    "train": 59955,
+    "val": 10600,
+    "test": 35988
+  },
+  "test_positive_rate": 0.4168056018672891,
+  "sentiment_only": {
+    "accuracy": 0.4689896632210737,
+    "precision": 0.4356767246776011,
+    "recall": 0.9279333333333334,
+    "f1": 0.592953906449689,
+    "pr_auc": 0.5447030965039263,
+    "roc_auc": 0.6335113382250175,
+    "threshold": -0.22683333333333336
+  },
+  "tfidf_logreg": {
+    "accuracy": 0.9550405690785817,
+    "precision": 0.9291853752405388,
+    "recall": 0.9657333333333333,
+    "f1": 0.94710689767898,
+    "pr_auc": 0.9886730470867113,
+    "roc_auc": 0.9916566863604601,
+    "threshold": 0.408740038548257
+  },
+  "top_terms": {
+    "depression": [
+      "depression",
+      "depressed",
+      "suicide",
+      "life",
+      "myself",
+      "me",
+      "feel",
+      "suicidal",
+      "die",
+      "meds",
+      "antidepressants",
+      "therapist",
+      "my depression",
+      "just",
+      "with depression",
+      "sad",
+      "therapy",
+      "friends",
+      "fuck",
+      "medication",
+      "fucking",
+      "depressive",
+      "feeling",
+      "kill",
+      "nothing"
+    ],
+    "control": [
+      "meditation",
+      "tl",
+      "tl dr",
+      "divorce",
+      "dr",
+      "meditating",
+      "meditate",
+      "marriage",
+      "kids",
+      "tldr",
+      "conspiracy",
+      "teaching",
+      "gun",
+      "married",
+      "the",
+      "son",
+      "divorced",
+      "teacher",
+      "workout",
+      "daughter",
+      "legal",
+      "to meditate",
+      "baby",
+      "children",
+      "his"
+    ]
+  },
+  "tfidf_xgboost": {
+    "accuracy": 0.9537901522729799,
+    "precision": 0.9371926834065429,
+    "recall": 0.953,
+    "f1": 0.9450302449343867,
+    "pr_auc": 0.9866078055072485,
+    "roc_auc": 0.9900773934311671,
+    "threshold": 0.4630044996738434,
+    "best_iteration": 595
+  },
+  "old_setup": {
+    "accuracy_vs_textblob_labels": 0.8772646437701456,
+    "vs_real_labels": {
+      "accuracy": 0.6460208958541737,
+      "precision": 0.5879014073555711,
+      "recall": 0.5040666666666667,
+      "f1": 0.5427658734431643,
+      "pr_auc": 0.6170399103252896,
+      "roc_auc": 0.6543129661393812,
+      "threshold": 0.5
+    },
+    "textblob_says_negative_rate_in_depression": 0.45766666666666667,
+    "textblob_says_negative_rate_in_control": 0.25371640937678674
+  }
+}

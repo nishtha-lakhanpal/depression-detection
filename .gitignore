@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+data/
+results/*.parquet
+*.pyc
+.pytest_cache/
+*.zip
